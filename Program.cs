@@ -28,7 +28,7 @@ namespace ConsoleApp2
             #endregion
 
             #region Цикл
-            foreach (var bus in fleet)
+            foreach (Transport bus in fleet)
             {
                 {
                     Console.WriteLine($"\nПеремещаем {bus.ID}");
@@ -40,11 +40,21 @@ namespace ConsoleApp2
             #endregion
 
             #region Оператор is
-            
+            foreach (Transport bus in fleet)
+            {
+                if (bus is ElectricScooter scooter)
+                {
+                    Console.WriteLine($"\n{scooter.ID}. Его заряд: ");
+                    if ()
+                }
+            }
             #endregion
 
             #region оператор as
-
+            foreach (Transport bus in fleet)
+            {
+                if (CargoTruck truck = bus as CargoTruck)
+            }
             #endregion
 
         }
