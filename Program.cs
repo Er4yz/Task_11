@@ -1,62 +1,50 @@
+using ConsoleApp11.Services;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using ConsoleApp11;
-using ConsoleApp11.NewFolder1;
 
-namespace ConsoleApp2
+namespace ConsoleApp11
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            //Transport transport = new Transport("1", 150654);
-
-            //transport.Move(325);
-            //transport.DisplayInfo();
-            #region Массив
-            Transport[] fleet = new Transport[4] // Автопарк
-            {
-                new PublicBus("Автобус", 40.5, 25),
-                new ElectricScooter("Электрический скутер 1", 45.6, 85),
-                new ElectricScooter("Электрический скутер 2", 42.3, 100),
-                new CargoTruck("Грузовой транспорт", 44.7, 20, true)
-            };
+            #region Массив и его переменные.
+            Transport[] fleet = new Transport[4];//полиморфный массив базового типа.
+            fleet[0] = new PublicBus("Автобус", 42.6, 25);
+            fleet[1] = new ElectricScooter("Электросамокат 1", 66.6, 0);
+            fleet[2] = new ElectricScooter("Электросамокат 2", 78.9, 55);
+            fleet[3] = new CargoTruck("Грузовик", 34.7, 22.8, true);
             #endregion
 
-            #region Цикл
-            foreach (Transport bus in fleet)
+            #region Цикл foreach
+            foreach (Transport transport in fleet)
             {
+                Console.WriteLine($"\nПеремещаем {transport.ID}");
+                transport.DisplayInfo();
+                Console.WriteLine($"{transport.ID} обошел парк:");
+                transport.Move(10.0);
+
+                //внутри foreach, потому что нам нужно использовать локал переменную transport
+                #region Оператор is.
+                if (transport is ElectricScooter scooter)//проверяет, совместим ли объект с указанным типом.
                 {
-                    Console.WriteLine($"\nПеремещаем {bus.ID}");
-                    bus.DisplayInfo();
-                    Console.WriteLine($"{bus.ID} обошел парк:");
-                    bus.Move(10.0);
+                    scooter.Recharge();
                 }
-            }
-            #endregion
+                #endregion
 
-            #region Оператор is
-            foreach (Transport bus in fleet)
-            {
-                if (bus is ElectricScooter scooter)
+                #region Оператор as.
+                CargoTruck truck = transport as CargoTruck;//выполняет мягкое ссылочное приведение типов. Если объект несовместим, операция не выбрасывает искл, а возвращ null.
+                if (truck != null)
                 {
-                    Console.WriteLine($"\n{scooter.ID}. Его заряд: ");
-                    if ()
+                    truck.UnloadCargo();
                 }
+                #endregion
             }
             #endregion
-
-            #region оператор as
-            foreach (Transport bus in fleet)
-            {
-                if (CargoTruck truck = bus as CargoTruck)
-            }
-            #endregion
-
         }
     }
 }
