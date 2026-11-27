@@ -4,53 +4,52 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleApp2
+namespace ConsoleApp11.Services
 {
-    public class PublicBus : Transport // PublicBus наследуется от Transport
+    public class PublicBus : Transport
     {
         #region Доп.члены
-        public int PassengerCapacity { get; } //Вместимость пассажиров
-        public int CurrentPassengers { get; private set; } //Текущее количество пассажиров
+        public int PassengerCapacity { get; set; }//макс.вместимость пассажиров
+        public int CurrentPassengers { get; private set; }//текущее кол-во людей в салоне
         #endregion
 
         #region Конструктор
         /// <summary>
-        /// Принимает параметры string id, double mileage, int passengerCapacity и передает первые два в base(id, mileage)
+        /// Принимает параметры и первые два параметра (id, mileage) передает в base(id, mileage).
         /// </summary>
-        /// <param name="id">Имя</param>
-        /// <param name="mileage">Пробег</param>
-        /// <param name="passengerCapacity">Пассажировместимость</param>
+        /// <param name="id">имя</param>
+        /// <param name="mileage">пробег</param>
+        /// <param name="passengerCapacity">макс.вместимость пассажиров</param>
         public PublicBus(string id, double mileage, int passengerCapacity) : base(id, mileage)
         {
-            PassengerCapacity = passengerCapacity;
+            this.CurrentPassengers = passengerCapacity;
         }
         #endregion
 
         #region Методы
         /// <summary>
-        /// Производит посадку с контролем лимита вместимости;
+        /// Производит посадку с контролем лимита вместимости.
         /// </summary>
-        /// <param name="count">Счетчик</param>
+        /// <param name="count">счетчик</param>
         public void BoardPassengers(int count)
         {
             if (CurrentPassengers + count <= PassengerCapacity)
             {
-                CurrentPassengers = CurrentPassengers + count;
+                CurrentPassengers += count;
             }
             else
             {
-                Console.WriteLine("Места в автобусе недостаточно");
+                Console.WriteLine("Места в автобусе недостаточно!");
             }
         }
-
         /// <summary>
-        /// Переопределяет базовое движение
+        /// Переопределяет базовое движение: вызывает base.Move(distanceKm) и выводит сообщение.
         /// </summary>
-        /// <param name="distanceKm">Перемещение</param>
+        /// <param name="distanceKm"></param>
         public override void Move(double distanceKm)
         {
+            Console.WriteLine("Автобус следует по городскому маршруту с остановками.");
             base.Move(distanceKm);
-            Console.WriteLine("Автобус следует по городскому маршруту с остановками");
         }
         #endregion
     }
