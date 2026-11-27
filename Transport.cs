@@ -4,29 +4,29 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleApp2
+namespace ConsoleApp11.Services
 {
     public class Transport
     {
         #region Поля
-        protected string TransportId;
-        protected int CurrentSpeed;
-        private double _mileageKm;
+        protected string TransportId; //номер
+        protected int CurrentSpeed; //текущая скорость движения
+        private double _mileageKm;//общий пробег
         #endregion
 
-        #region Свойства
+        #region Св-ва
         // => -- лямбда-оператор, который возвращает это в это, а так же сокращение методов, свойств и конструкторов.
         public string ID => TransportId;
         public double Mileage => _mileageKm;
-        public int Speed { get => CurrentSpeed; protected set => CurrentSpeed = Math.Max(0, value); }
+        public int Speed { get => CurrentSpeed; set => CurrentSpeed = Math.Max(0, value); }
         #endregion
 
         #region Конструктор
         /// <summary>
         /// Инициализирует идентификатор и базовый пробег.
         /// </summary>
-        /// <param name="id">Имя</param>
-        /// <param name="mileage">Пробег</param>
+        /// <param name="id">имя</param>
+        /// <param name="mileage">пробег</param>
         public Transport(string id, double mileage)
         {
             this.TransportId = id;
@@ -36,17 +36,17 @@ namespace ConsoleApp2
 
         #region Методы
         /// <summary>
-        /// Увеличивает общий пробег _mileageKm += distanceKm и выводит базовый отчет о перемещении;
+        /// Увеличивает общий пробег и выводит базовый отчет о перемещении.
         /// </summary>
-        /// <param name="distanceKm">Перемещение</param>
+        /// <param name="distanceKm">дистанция в км</param>
         public virtual void Move(double distanceKm)
         {
             _mileageKm += distanceKm;
-            Console.WriteLine($"{Mileage}");
+            Console.WriteLine($"Перемещение: {distanceKm}.");
         }
-        
+
         /// <summary>
-        /// Выводит в консоль сводку по Id, скорости и пробегу.
+        /// Выводит сводку по ID, скорости и пробегу.
         /// </summary>
         public virtual void DisplayInfo()
         {
