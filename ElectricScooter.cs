@@ -1,29 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Lifetime;
 using System.Text;
 using System.Threading.Tasks;
-using ConsoleApp2;
 
-namespace ConsoleApp11
+namespace ConsoleApp11.Services
 {
-    public sealed class ElectricScooter : Transport
+    sealed class ElectricScooter : Transport //компилятор выдал ошибку: "Transport": не может быть производным от запечатанного типа "ElectricScooter".
     {
         #region Доп.члены
-        private int _batteryPercent; //Заряд батареи
+        private int _batteryPercent;//заряд аккумулятора от 0-100%
         #endregion
 
         #region Конструктор
-        /// <summary>
-        /// Принимает параметры string id, double mileage, int batteryPercent с вызовом base(id, mileage)
-        /// </summary>
-        /// <param name="id">Имя</param>
-        /// <param name="mileage">Пробег</param>
-        /// <param name="batteryPercent">Заряд батареи</param>
-        public ElectricScooter(string id, double mileage, int batteryPercent) : base(id, mileage) 
+        public ElectricScooter(string id, double mileage, int batteryPercent) : base(id, mileage)
         {
-            _batteryPercent = batteryPercent;
+            this._batteryPercent = batteryPercent;
         }
         #endregion
 
@@ -38,14 +30,13 @@ namespace ConsoleApp11
                 _batteryPercent = 100;
             }
         }
-
         /// <summary>
-        /// Переопределяет метод: проверяет заряд (расход 2% на 1 км). Если заряда недостаточно, движение блокируется; при успехе расходует заряд и вызывает base.Move(distanceKm).
+        /// Переопределяет метод: проверяет заряд. Если заряда недостаточно, то движение блокируется; При успехе расходует заряд и вызывает base.Move(distanceKm).
         /// </summary>
-        /// <param name="distanceKm">Перемещение</param>
+        /// <param name="distanceKm">дистанция в км</param>
         public override void Move(double distanceKm)
         {
-            int MinusBattery = (int) distanceKm * 2;
+            int MinusBattery = (int)distanceKm * 2;
             if (_batteryPercent >= MinusBattery)
             {
                 _batteryPercent -= MinusBattery;
